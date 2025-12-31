@@ -1,0 +1,35 @@
+# Build artifacts
+*.o
+*.ko
+*.mod
+*.mod.c
+*.a
+*.so
+.*.cmd
+.*.o.d
+.tmp_versions/
+Module.symvers
+modules.order
+*.order
+
+# Build logs
+build-*.log
+
+# Editor files
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Test scripts
+TEST-*.sh
+
+# Runtime database/cache files
+.card-models-db.txt
+.kernel-modules-db.txt
+.modules-db.txt
+.deeptho-sync-status.txt
+
+# Backup files
+Makefile.backup.*

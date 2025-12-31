@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: GPL-2.0
+
+CONFIG_DVB_STID135 := m
+EXTRA_CFLAGS += -DCONFIG_DVB_STID135_MODULE
+
+stid135-objs := stid135-fe.o \
+	        stid135-fft.o \
+	        ../neumo-scan.o \
+		chip.o \
+		stfe_utilities.o \
+		oxford_anafe_func.o \
+		stid135_init.o \
+		stid135_drv.o \
+		stid135-sys.o
+
+obj-$(CONFIG_DVB_STID135) += stid135.o
+
+ccflags-y += $(EXTRA_CFLAGS)
+ccflags-y += -I$(src)/..
+ccflags-y += -Wno-implicit-fallthrough
+ccflags-y += -Wno-unused-function
