@@ -12828,13 +12828,15 @@ void chip_chip_unlock_(struct stv_chip_t* chip, const char* func, int line) {
 void state_chip_lock_(struct stv* state, const char*func, int line) {
 	struct lock_t* lock = &state->chip->lock;
 	if(!state_chip_trylock_(state, func, line)) {
+#ifdef DEBUG_LOCK
 		const char *fn = lock->func;
 		if(!fn)
 			fn="??";
 		state_dprintk_(func, line, "Waiting for chip mutex created at %s:%d by demod=%d.%d\n", fn, lock->line, lock->chip_no, lock->demod);
+#endif
 		mutex_lock(&lock->mutex);
 #ifdef DEBUG_LOCK
-		state_dprintk_(func, line, "card mutex locked now\n");
+		state_dprintk_(func, line, "chip mutex locked now\n");
 #endif
 	}
 
